@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal Ramadhan - SMAN 12 JAKARTA JAYA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-bar">
+      <nav class="top-nav">
+        <a href="login.html" class="active">Login Siswa</a>
+        <a href="rekap.html">Rekap Admin</a>
+      </nav>
+      <button type="button" id="btnLogoutSiswa" class="btn-ghost">Ganti Akun</button>
+    </div>
+
+    <header class="hero-banner">
+      <div>
+        <span class="hero-tag">✦ Laporan Harian</span>
+        <h1>Jurnal Ibadah Ramadhan</h1>
+        <p>Catat sholat wajib, tarawih, dan tadarusmu hari ini. Setiap siswa dapat mengirim maksimal 1 laporan per hari.</p>
+      </div>
+      <div class="hero-emblem">
+        <div class="emblem-circle">🌙</div>
+        <span class="emblem-label">1× / Hari</span>
+      </div>
+    </header>
+
+    <main class="glass-card">
+      <form id="formIbadah">
+        <div class="section-header">
+          <div class="section-title">Identitas & Waktu</div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="nama">Nama Lengkap Siswa</label>
+            <input type="text" id="nama" name="nama" required>
+          </div>
+          <div class="field-group">
+            <label for="kelas">Kelas</label>
+            <input type="text" id="kelas" name="kelas" placeholder="Contoh: XI-2" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="tanggal">Tanggal Pelaporan</label>
+          <input type="date" id="tanggal" name="tanggal" required>
+        </div>
+
+        <div class="section-header" style="margin-top: 24px;">
+          <div class="section-title">Ibadah Wajib</div>
+          <span id="skorSholat" class="progress-pill">0 / 5 Sholat</span>
+        </div>
+
+        <div class="field-group">
+          <label>Ketuk sholat yang sudah dikerjakan hari ini</label>
+          <div class="sholat-grid">
+            <label class="sholat-card">
+              <input type="checkbox" name="wajib" value="Subuh">
+              <span class="sholat-icon">🌅</span>
+              <span class="sholat-name">Subuh</span>
+            </label>
+            <label class="sholat-card">
+              <input type="checkbox" name="wajib" value="Dzuhur">
+              <span class="sholat-icon">☀️</span>
+              <span class="sholat-name">Dzuhur</span>
+            </label>
+            <label class="sholat-card">
+              <input type="checkbox" name="wajib" value="Ashar">
+              <span class="sholat-icon">🌤️</span>
+              <span class="sholat-name">Ashar</span>
+            </label>
+            <label class="sholat-card">
+              <input type="checkbox" name="wajib" value="Maghrib">
+              <span class="sholat-icon">🌇</span>
+              <span class="sholat-name">Maghrib</span>
+            </label>
+            <label class="sholat-card">
+              <input type="checkbox" name="wajib" value="Isya">
+              <span class="sholat-icon">🌃</span>
+              <span class="sholat-name">Isya</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 24px;">
+          <div class="section-title">Ibadah Sunnah & Tadarus</div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="tarawih">Sholat Tarawih / Witir</label>
+            <select id="tarawih" name="tarawih">
+              <option value="Ya">Ya, Melaksanakan</option>
+              <option value="Tidak">Tidak</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="tadarus">Tadarus Al-Qur'an</label>
+            <input type="text" id="tadarus" name="tadarus" placeholder="Contoh: QS. Al-Baqarah 1–20">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="catatan">Catatan / Rangkuman Ceramah (Opsional)</label>
+          <textarea id="catatan" name="catatan" placeholder="Tuliskan poin ceramah atau refleksi ibadahmu hari ini..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Simpan & Kirim Laporan Ibadah</button>
+      </form>
+
+      <div id="pesan" class="pesan-box"></div>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2027 ROHIS SMAN12  ·  Dibuat oleh DigiWiz141 / Irza Andhika Setiawan</span>
+      <a href="Biodata IrzaDhika.html">Biodata Pembuat</a>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

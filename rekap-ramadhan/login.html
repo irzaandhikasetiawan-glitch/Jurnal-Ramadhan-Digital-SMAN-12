@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Siswa — Jurnal Ramadhan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="auth-wrapper">
+      <nav class="top-nav">
+        <a href="login.html" class="active">Login Siswa</a>
+        <a href="rekap.html">Rekap Guru</a>
+      </nav>
+
+      <header class="hero-banner" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+        <span class="hero-tag">✦ Ramadhan 1447 H</span>
+        <h1>Jurnal Ramadhan SMAN 12 JAKARTA JAYA</h1>
+        <p>شَهْرُ رَمَضَانَ الَّذِيْٓ اُنْزِلَ فِيْهِ الْقُرْاٰنُ هُدًى لِّلنَّاسِ وَبَيِّنٰتٍ مِّنَ الْهُدٰى وَالْفُرْقَانِ</p>
+      </header>
+
+      <main class="glass-card">
+        <div class="section-header">
+          <div class="section-title">Autentikasi Siswa</div>
+        </div>
+        <form id="formLoginSiswa">
+          <div class="field-group">
+            <label for="nickname">Nickname / Nama Lengkap</label>
+            <input type="text" id="nickname" placeholder="Contoh: Irza Andhika Setiawan" autocomplete="name" required>
+          </div>
+
+          <div class="field-group">
+            <label for="nisn">Password (NISN)</label>
+            <input type="password" id="nisn" placeholder="Masukkan NISN" required>
+          </div>
+
+          <button type="submit" class="btn-primary">Masuk ke Form Ibadah →</button>
+        </form>
+
+        <div id="pesan" class="pesan-box"></div>
+      </main>
+
+      <footer class="site-footer">
+        <span>© 2027 ROHIS SMAN12  ·  Dibuat oleh DigiWiz141 / Irza Andhika Setiawan</span>
+        <a href="Biodata IrzaDhika.html">Biodata Pembuat</a>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

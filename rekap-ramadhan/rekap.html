@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekap Admin — Jurnal Ibadah Ramadhan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell wide">
+    <!-- Area Login Admin -->
+    <div id="areaKunciAdmin" class="auth-wrapper">
+      <nav class="top-nav">
+        <a href="login.html">Login Siswa</a>
+        <a href="rekap.html" class="active">Rekap Admin</a>
+      </nav>
+
+      <header class="hero-banner" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+        <span class="hero-tag">✦ Panel Guru / Admin</span>
+        <h1>Akses Monitoring</h1>
+        <p>Masukkan username dan password admin untuk membuka statistik, klasifikasi kelas, dan detail laporan siswa.</p>
+      </header>
+
+      <main class="glass-card">
+        <div class="section-header">
+          <div class="section-title">Autentikasi Admin</div>
+        </div>
+        <form id="formKunciAdmin">
+          <div class="field-group">
+            <label for="adminUser">Nickname / Username Admin</label>
+            <input type="text" id="adminUser" name="adminUser" placeholder="admin" required>
+          </div>
+
+          <div class="field-group">
+            <label for="adminPass">Password Admin</label>
+            <input type="password" id="adminPass" name="adminPass" placeholder="Masukkan password admin" required>
+          </div>
+
+          <button type="submit" class="btn-primary">Buka Dashboard Rekap →</button>
+        </form>
+
+        <div id="pesan" class="pesan-box"></div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Copyright 2027 Irza Andhika Setiawan</span>
+        <a href="biodata.html">Biodata Pembuat</a>
+      </footer>
+    </div>
+
+    <!-- Area Konten Dashboard Admin -->
+    <div id="areaKontenAdmin" style="display: none;">
+      <div class="top-bar" style="max-width: 620px; margin: 0 auto 22px;">
+        <nav class="top-nav">
+          <a href="login.html">Login Siswa</a>
+          <a href="rekap.html" class="active">Rekap Admin</a>
+        </nav>
+        <button type="button" id="btnLogoutAdmin" class="btn-ghost">Logout Admin</button>
+      </div>
+
+      <header class="hero-banner">
+        <div>
+          <span class="hero-tag">✦ Live Monitoring</span>
+          <h1>Dashboard Rekap Ibadah</h1>
+          <p>Pantau laporan berdasarkan kelas, detail spesifik setiap siswa, dan hari ke-1 sampai ke-30 Ramadhan.</p>
+        </div>
+        <div class="hero-emblem">
+          <div class="emblem-circle">📊</div>
+          <span class="emblem-label">Admin Mode</span>
+        </div>
+      </header>
+
+      <main class="glass-card">
+        <div class="bento-stats">
+          <div class="bento-card">
+            <div id="statTotalLaporan" class="bento-num">0</div>
+            <div class="bento-label">Total Laporan Masuk</div>
+          </div>
+          <div class="bento-card">
+            <div id="statTotalSiswa" class="bento-num">0</div>
+            <div class="bento-label">Siswa Melapor</div>
+          </div>
+          <div class="bento-card">
+            <div id="statTotalKelas" class="bento-num">0</div>
+            <div class="bento-label">Kelas Terdata</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">Filter & Klasifikasi</div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="filterKelasSelect">Klasifikasi Per Kelas</label>
+            <select id="filterKelasSelect">
+              <option value="">Semua Kelas</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="filterSiswaSelect">Detail Spesifik Siswa</label>
+            <select id="filterSiswaSelect">
+              <option value="">Semua Siswa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="filterHariRamadhan">Rekap Ramadhan Hari Ke-</label>
+            <select id="filterHariRamadhan">
+              <option value="">Semua Hari Ramadhan</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="tglAwalRamadhan">Tanggal 1 Ramadhan (Acuan)</label>
+            <input type="date" id="tglAwalRamadhan" value="2026-02-19">
+          </div>
+        </div>
+
+        <div id="ringkasanKelasBox" class="field-group"></div>
+        <div id="detailSiswaBox" class="field-group"></div>
+
+        <div class="section-header" style="margin-top: 22px;">
+          <div class="section-title">Data Laporan Siswa</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hari Ke-</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Tanggal</th>
+                <th>Sholat Wajib</th>
+                <th>Tarawih</th>
+                <th>Tadarus</th>
+              </tr>
+            </thead>
+            <tbody id="tabelRekap">
+              <tr>
+                <td colspan="7" style="text-align:center; color:#94a3b8;">Belum ada data.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>© 2027 ROHIS SMAN12  ·  Dibuat oleh DigiWiz141 / Irza Andhika Setiawan</span>
+        <a href="Biodata IrzaDhika.html">Biodata Pembuat</a>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
